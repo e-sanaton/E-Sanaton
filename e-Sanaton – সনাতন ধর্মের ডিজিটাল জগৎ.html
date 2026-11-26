@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>e-Sanaton – সনাতন ধর্মের ডিজিটাল জগৎ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0907;--surface:#15120d;--line:#3a2f17;--gold:#d4a937;--gold-soft:#f0d27a;--text:#f3ead6;--muted:#b3a68a;
+  color-scheme:dark;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.7;font-size:17px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.serif{font-family:"Tiro Bangla","Hind Siliguri",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,9,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--gold-soft)}
+.logo .om{font-size:28px;color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+nav a:hover{color:var(--gold-soft)}
+.hero{text-align:center;padding:84px 20px 72px;background:radial-gradient(ellipse at 50% 0,#2a2008 0,transparent 65%)}
+.hero .om{font-size:clamp(88px,18vw,150px);line-height:1;color:var(--gold);text-shadow:0 0 40px rgba(212,169,55,.35)}
+.hero h1{font-family:"Tiro Bangla",serif;font-weight:400;font-size:clamp(30px,6vw,52px);margin:14px 0 8px;color:var(--gold-soft)}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--gold);color:#1a1405;font-weight:600;padding:12px 28px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--gold-soft)}
+.btn.ghost{background:transparent;color:var(--gold-soft);border:1px solid var(--gold)}
+.btn.ghost:hover{background:rgba(212,169,55,.12)}
+.sloka{border-block:1px solid var(--line);text-align:center;padding:22px 20px;color:var(--gold-soft);font-family:"Tiro Bangla",serif;font-size:20px}
+.sloka small{display:block;color:var(--muted);font-family:"Hind Siliguri";font-size:15px}
+section{max-width:1080px;margin:auto;padding:64px 20px}
+h2{font-family:"Tiro Bangla",serif;font-weight:400;font-size:30px;margin:0 0 6px;color:var(--gold-soft)}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin:0 0 4px;font-size:18px;color:var(--text)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:0 10px;margin-bottom:8px}
+.cal{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:132px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.row .d{color:var(--gold);font-weight:700}
+.row .t{color:var(--muted);font-size:14px}
+.vid{aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,#2a2008,#0f0c06);display:grid;place-items:center;margin-bottom:12px;border:1px solid var(--line)}
+.play{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#1a1405;display:grid;place-items:center;font-size:18px;padding-left:3px}
+.book{display:flex;gap:16px}
+.cover{flex:0 0 72px;height:100px;border-radius:4px;border:1px solid var(--gold);background:#1c1608;display:grid;place-items:center;color:var(--gold);font-size:30px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts .btn{padding:6px 16px;font-size:14px}
+.mantra{border-left:3px solid var(--gold)}
+.mantra .m{font-family:"Tiro Bangla",serif;font-size:21px;color:var(--gold-soft);margin:6px 0}
+.mc{margin-bottom:12px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mh h3{margin:0;font-family:"Tiro Bangla",serif;font-weight:400;font-size:24px;color:var(--gold-soft)}
+.nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold-soft);font-size:22px;cursor:pointer}
+.nav:hover{background:rgba(212,169,55,.12)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.wk,.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wk span{text-align:center;color:var(--gold-soft);font-weight:600;font-size:15px;padding:8px 0}
+.dc{aspect-ratio:1/1;min-height:52px;background:#1d1810;border:1px solid #4a3c1c;border-radius:8px;color:var(--text);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:2px;cursor:pointer}
+.dc.e{background:transparent;border:0;cursor:default}
+.dc b{font-weight:700;font-size:20px;line-height:1.2;color:#fff7e0}
+.dc.has b{color:var(--gold-soft)}
+.dc i{display:flex;gap:3px;min-height:6px}
+.dc u{width:8px;height:8px;border-radius:50%}
+.dc.has{border-color:var(--gold)}
+.dc.sel{background:#2a2008;outline:2px solid var(--gold)}
+.ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}
+.ev{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface);border:1px solid var(--line);border-left:4px solid;border-radius:10px;padding:14px 18px}
+.ev .d{color:var(--gold);font-weight:700}
+.ev .t{color:var(--muted);font-size:14px}
+@media(max-width:560px){.ev{grid-template-columns:1fr}.dc{min-height:40px}}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--gold);border-radius:12px;max-width:640px;width:calc(100% - 32px);padding:26px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h3{font-family:"Tiro Bangla",serif;font-weight:400;font-size:24px;color:var(--gold-soft);margin:0 0 12px}
+dialog p{margin:0 0 12px}
+footer{border-top:1px solid var(--line);text-align:center;padding:36px 20px;color:var(--muted)}
+footer b{display:block;color:var(--gold-soft);font-size:19px;margin-bottom:6px}
+@media(max-width:700px){
+  body{font-size:16px}
+  .bar{flex-direction:column;align-items:stretch;gap:4px;padding:8px 14px}
+  .logo{justify-content:center;font-size:19px}
+  nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;justify-content:center;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  nav a{white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+  .hero{padding:48px 16px 44px}
+  section{padding:40px 14px}
+  h2{font-size:26px}
+  .sloka{font-size:18px;padding:18px 14px}
+  .btn{padding:11px 22px}
+  .dg,.wk{gap:3px}
+  .dc{min-height:42px;border-radius:6px}
+  .dc b{font-size:17px}
+  .dc u{width:6px;height:6px}
+  .chip{padding:6px 14px}
+  .nav{width:44px;height:44px}
+  .book{flex-direction:row}
+  .acts .btn{padding:8px 16px}
+}
+@media(min-width:1100px){.dc{min-height:64px}.dc b{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#"><span class="om">ॐ</span> e-Sanaton</a>
+<nav><a href="#calendar">বর্ষপঞ্জি</a><a href="#videos">ভিডিও</a><a href="#books">গ্রন্থ</a><a href="#mantra">মন্ত্র</a></nav></div></header>
+
+<div class="hero">
+  <div class="om" aria-hidden="true">ॐ</div>
+  <h1>সনাতন ধর্মের ডিজিটাল জগৎ</h1>
+  <p>ধর্ম, জ্ঞান ও আধ্যাত্মিকতার এক বিশ্বস্ত ঠিকানা</p>
+  <a class="btn" href="#calendar">বর্ষপঞ্জি দেখুন</a> <a class="btn ghost" href="#books">গ্রন্থ পড়ুন</a>
+</div>
+<div class="sloka">ॐ হরি ওঁ<small>সনাতন ধর্মের আলো ছড়িয়ে পড়ুক সবার মাঝে</small></div>
+
+<section id="calendar">
+  <h2>সনাতনধর্ম বর্ষপঞ্জি</h2><p class="sub">তিথি, পূজা, ব্রত ও উৎসব</p>
+  <div class="cal">
+    <div class="row"><span class="d">৪ ডিসেম্বর</span><div>উৎপন্না একাদশী<div class="t">শুক্রবার · অগ্রহায়ণ কৃষ্ণা একাদশী</div></div><span class="tag">একাদশী</span></div>
+    <div class="row"><span class="d">৮ ডিসেম্বর</span><div>অগ্রহায়ণী অমাবস্যা<div class="t">মঙ্গলবার · অমাবস্যা ব্রত ও পিতৃতর্পণ</div></div><span class="tag">ব্রত</span></div>
+    <div class="row"><span class="d">১৯ ডিসেম্বর</span><div>গীতা জয়ন্তী<div class="t">শনিবার · শ্রীমদ্ভগবদ্গীতার আবির্ভাব দিবস</div></div><span class="tag">পূজা</span></div>
+    <div class="row"><span class="d">১৯–২০ ডিসেম্বর</span><div>মোক্ষদা একাদশী<div class="t">অগ্রহায়ণ শুক্লা একাদশী · স্মার্ত ১৯, বৈষ্ণব ২০ ডিসেম্বর</div></div><span class="tag">একাদশী</span></div>
+    <div class="row"><span class="d">২৩ ডিসেম্বর</span><div>পূর্ণিমা · দত্তাত্রেয় জয়ন্তী<div class="t">বুধবার · সত্যনারায়ণ পূজা ও অন্নপূর্ণা জয়ন্তী</div></div><span class="tag">পূজা</span></div>
+    <div class="row"><span class="d">২–৩ জানুয়ারি</span><div>সফলা একাদশী<div class="t">২০২৭ · পৌষ কৃষ্ণা একাদশী</div></div><span class="tag">একাদশী</span></div>
+    <div class="row"><span class="d">১৮ জানুয়ারি</span><div>পুত্রদা একাদশী<div class="t">২০২৭ · সোমবার · পৌষ শুক্লা একাদশী</div></div><span class="tag">একাদশী</span></div>
+    <p class="sub" id="calnote" style="margin-top:16px;font-size:14px">তারিখগুলো ভারতীয় পঞ্জিকা অনুযায়ী। বাংলাদেশে স্থানীয় সময়ের কারণে ১ দিন এদিক-ওদিক হতে পারে; পারণের সঠিক সময় স্থানীয় পঞ্জিকায় মিলিয়ে নিন।</p>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>ধর্মীয় ভিডিও</h2><p class="sub">প্রবচন ও ধর্মীয় আলোচনা</p>
+  <div class="grid">
+    <a class="card" href="https://www.youtube.com/results?search_query=গীতা+পাঠ+বাংলা" target="_blank" rel="noopener"><div class="vid"><span class="play">▶</span></div><span class="tag">গীতা পাঠ</span><h3>শ্রীমদ্ভগবদ্গীতা পাঠ (বাংলা)</h3><p>সম্পূর্ণ গীতা, বাংলা অর্থসহ</p></a>
+    <a class="card" href="https://www.youtube.com/results?search_query=গীতা+১২+অধ্যায়+বাংলা" target="_blank" rel="noopener"><div class="vid"><span class="play">▶</span></div><span class="tag">গীতা পাঠ</span><h3>অধ্যায়ভিত্তিক গীতা পাঠ</h3><p>প্রতিদিন এক অধ্যায় করে শুনুন</p></a>
+    <a class="card" href="https://www.youtube.com/results?search_query=গীতার+সারকথা+বাংলা+আলোচনা" target="_blank" rel="noopener"><div class="vid"><span class="play">▶</span></div><span class="tag">গীতা আলোচনা</span><h3>গীতার সারকথা</h3><p>ধর্মীয় আলোচনা ও প্রবচন</p></a>
+    <a class="card" href="https://www.youtube.com/results?search_query=হরিনাম+কীর্তন+বাংলা" target="_blank" rel="noopener"><div class="vid"><span class="play">▶</span></div><span class="tag">কীর্তন</span><h3>হরিনাম কীর্তন</h3><p>ভক্তিমূলক কীর্তন</p></a>
+  </div>
+</section>
+
+<section id="books">
+  <h2>ধর্মীয় গ্রন্থ</h2><p class="sub">গীতা, বেদ ও পুরাণ পাঠ</p>
+  <div class="grid">
+    <div class="card book"><div class="cover">ॐ</div><div><h3>শ্রীমদ্ভগবদ্গীতা</h3><p>১৮ অধ্যায়</p><div class="acts"><button class="btn" data-read="গীতা">অনলাইনে পড়ুন</button><a class="btn ghost" href="#books">PDF</a></div></div></div>
+    <div class="card book"><div class="cover">ॐ</div><div><h3>রামায়ণ</h3><p>সাত কাণ্ড</p><div class="acts"><button class="btn" data-read="রামায়ণ">অনলাইনে পড়ুন</button><a class="btn ghost" href="#books">PDF</a></div></div></div>
+    <div class="card book"><div class="cover">ॐ</div><div><h3>মহাভারত</h3><p>আঠারো পর্ব</p><div class="acts"><button class="btn" data-read="মহাভারত">অনলাইনে পড়ুন</button><a class="btn ghost" href="#books">PDF</a></div></div></div>
+  </div>
+</section>
+
+<section id="mantra">
+  <h2>মন্ত্র ও প্রার্থনা</h2><p class="sub">নিত্যপাঠ ও স্তোত্র</p>
+  <div class="grid">
+    <div class="card mantra"><h3>গায়ত্রী মন্ত্র</h3><div class="m">ওঁ ভূর্ভুবঃ স্বঃ তৎসবিতুর্বরেণ্যং<br>ভর্গো দেবস্য ধীমহি ধিয়ো যো নঃ প্রচোদয়াৎ ॥</div></div>
+    <div class="card mantra"><h3>শান্তি মন্ত্র</h3><div class="m">ওঁ সর্বে ভবন্তু সুখিনঃ<br>সর্বে সন্তু নিরাময়াঃ ॥</div></div>
+    <div class="card mantra"><h3>মহামন্ত্র</h3><div class="m">হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে<br>হরে রাম হরে রাম রাম রাম হরে হরে ॥</div></div>
+  </div>
+</section>
+
+<dialog id="reader"><h3 id="rt"></h3><p>এখানে গ্রন্থের অধ্যায় ও পাঠ্য যুক্ত হবে। ওয়েবসাইটের মধ্যেই পড়ার ব্যবস্থা থাকবে।</p><button class="btn" id="close">বন্ধ করুন</button></dialog>
+
+<footer><b>জয় শ্রীকৃষ্ণ 🙏 জয় সনাতন ধর্ম</b>© 2026 e-Sanaton</footer>
+
+<script>
+const dlg=document.getElementById('reader');
+document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('rt').textContent=b.dataset.read;dlg.showModal();
+}));
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+(function(){
+  const cal=document.querySelector('#calendar .cal'),note=document.getElementById('calnote');
+  const yr=y=>`<br><small style="color:var(--muted);font-weight:400">${y}</small>`;
+  [...cal.querySelectorAll('.row .d')].forEach((s,i)=>s.insertAdjacentHTML('beforeend',yr(i<5?'২০২৬':'২০২৭')));
+  const E='একাদশী ব্রত';
+  const D=[
+  ['১–২ ফেব্রুয়ারি','শট্তিলা একাদশী',E,'একাদশী'],
+  ['১১ ফেব্রুয়ারি','সরস্বতী পূজা','বসন্ত পঞ্চমী','পূজা'],
+  ['১৬–১৭ ফেব্রুয়ারি','জয়া একাদশী',E,'একাদশী'],
+  ['২০ ফেব্রুয়ারি','মাঘী পূর্ণিমা','পূর্ণিমা ব্রত ও স্নান','ব্রত'],
+  ['৩ মার্চ','বিজয়া একাদশী',E,'একাদশী'],
+  ['৫–৬ মার্চ','মহাশিবরাত্রি','ফাল্গুন কৃষ্ণা চতুর্দশী · রাতজাগরণ ও শিবপূজা','পূজা'],
+  ['১৮ মার্চ','আমলকী একাদশী',E,'একাদশী'],
+  ['২১–২২ মার্চ','দোলযাত্রা ও হোলি','২১ মার্চ হোলিকা দহন, ২২ মার্চ হোলি','উৎসব'],
+  ['২ এপ্রিল','পাপমোচনী একাদশী',E,'একাদশী'],
+  ['১৪ এপ্রিল','শ্রীরাম নবমী','চৈত্র শুক্লা নবমী','পূজা'],
+  ['১৪ এপ্রিল','পহেলা বৈশাখ','বাংলা নববর্ষ ১৪৩৪ (বাংলাদেশে)','উৎসব'],
+  ['১৬ এপ্রিল','কামদা একাদশী',E,'একাদশী'],
+  ['২০ এপ্রিল','হনুমান জয়ন্তী','চৈত্র পূর্ণিমা','পূজা'],
+  ['২ মে','বরূথিনী একাদশী',E,'একাদশী'],
+  ['৮ মে','অক্ষয় তৃতীয়া','বৈশাখ শুক্লা তৃতীয়া','উৎসব'],
+  ['১৫ মে','মোহিনী একাদশী',E,'একাদশী'],
+  ['১৯ মে','বুদ্ধ পূর্ণিমা','বৈশাখী পূর্ণিমা','উৎসব'],
+  ['৩১ মে','অপরা একাদশী',E,'একাদশী'],
+  ['১৪ জুন','নির্জলা একাদশী',E,'একাদশী'],
+  ['৩০ জুন','যোগিনী একাদশী',E,'একাদশী'],
+  ['৫ জুলাই','রথযাত্রা','আষাঢ় শুক্লা দ্বিতীয়া','উৎসব'],
+  ['১৩ জুলাই','দেবশয়নী একাদশী',E,'একাদশী'],
+  ['১৮ জুলাই','গুরু পূর্ণিমা','আষাঢ়ী পূর্ণিমা','পূজা'],
+  ['২৯ জুলাই','কামিকা একাদশী',E,'একাদশী'],
+  ['১২ আগস্ট','শ্রাবণ পুত্রদা একাদশী',E,'একাদশী'],
+  ['১৬ আগস্ট','রাখী বন্ধন','শ্রাবণী পূর্ণিমা','উৎসব'],
+  ['২৪–২৫ আগস্ট','শ্রীকৃষ্ণ জন্মাষ্টমী','স্মার্ত মতে ২৪, বৈষ্ণব মতে ২৫ আগস্ট','পূজা'],
+  ['২৭ আগস্ট','অজা একাদশী',E,'একাদশী'],
+  ['৩ সেপ্টেম্বর','গণেশ চতুর্থী','ভাদ্র শুক্লা চতুর্থী','পূজা'],
+  ['১১ সেপ্টেম্বর','পার্শ্ব একাদশী',E,'একাদশী'],
+  ['২৫–২৬ সেপ্টেম্বর','ইন্দিরা একাদশী',E,'একাদশী'],
+  ['২৯ সেপ্টেম্বর','মহালয়া','সর্বপিতৃ অমাবস্যা · তর্পণ','ব্রত'],
+  ['৬–৯ অক্টোবর','দুর্গাপূজা','সপ্তমী ৬, অষ্টমী ৭, নবমী ৮, বিজয়া দশমী ৯ অক্টোবর','পূজা'],
+  ['১০ অক্টোবর','পাপাঙ্কুশা একাদশী',E,'একাদশী'],
+  ['১৪ অক্টোবর','কোজাগরী লক্ষ্মীপূজা','আশ্বিনী পূর্ণিমা','পূজা'],
+  ['২৫ অক্টোবর','রমা একাদশী',E,'একাদশী'],
+  ['২৮–২৯ অক্টোবর','কালীপূজা ও দীপাবলি','কার্তিক কৃষ্ণা অমাবস্যা','পূজা'],
+  ['৩০–৩১ অক্টোবর','ভ্রাতৃদ্বিতীয়া (ভাইফোঁটা)','কার্তিক শুক্লা দ্বিতীয়া','উৎসব'],
+  ['৯ নভেম্বর','উত্থান একাদশী','প্রবোধিনী একাদশী · '+E,'একাদশী'],
+  ['১৩ নভেম্বর','রাসপূর্ণিমা','কার্তিক পূর্ণিমা','উৎসব'],
+  ['২৩ নভেম্বর','উৎপন্না একাদশী',E,'একাদশী'],
+  ['৯ ডিসেম্বর','মোক্ষদা একাদশী ও গীতা জয়ন্তী','অগ্রহায়ণ শুক্লা একাদশী','একাদশী'],
+  ['১২–১৩ ডিসেম্বর','দত্তাত্রেয় জয়ন্তী','অগ্রহায়ণী পূর্ণিমা','পূজা'],
+  ['২৩ ডিসেম্বর','সফলা একাদশী',E,'একাদশী']
+  ];
+  D.forEach(([d,n,t,g])=>{const r=document.createElement('div');r.className='row';
+    r.innerHTML=`<span class="d">${d}${yr('২০২৭')}</span><div>${n}<div class="t">${t}</div></div><span class="tag">${g}</span>`;note.before(r);});
+  const tags=['সব',...new Set([...cal.querySelectorAll('.tag')].map(x=>x.textContent))];
+  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px';
+  tags.forEach((t,i)=>{const b=document.createElement('button');b.className='btn'+(i?' ghost':'');b.style.cssText='padding:4px 16px;font-size:14px';b.textContent=t;
+    b.addEventListener('click',()=>{[...bar.children].forEach(c=>c.className='btn ghost');b.className='btn';
+      cal.querySelectorAll('.row').forEach(r=>{r.style.display=(t==='সব'||r.querySelector('.tag').textContent===t)?'':'none'});});
+    bar.appendChild(b);});
+  cal.prepend(bar);
+})();
+(function(){
+  const cal=document.querySelector('#calendar .cal');
+  cal.firstElementChild.remove();
+  const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,x=>BN[x]),en=s=>s.replace(/[০-৯]/g,c=>BN.indexOf(c));
+  const M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const W=['রবি','সোম','মঙ্গল','বুধ','বৃহ.','শুক্র','শনি'];
+  const C={'একাদশী':'#f0d27a','পূজা':'#e8683a','উৎসব':'#5fbf8f','ব্রত':'#8aa6e8'};
+  const ev=[];
+  cal.querySelectorAll('.row').forEach(r=>{
+    const d=r.querySelector('.d'),m=en(d.childNodes[0].textContent).trim().match(/(\d+)(?:–(\d+))?\s+(\S+)/);
+    ev.push({y:+en(d.querySelector('small').textContent),m:M.indexOf(m[3]),a:+m[1],b:+(m[2]||m[1]),n:r.children[1].childNodes[0].textContent,t:r.querySelector('.t').textContent,g:r.querySelector('.tag').textContent,l:d.childNodes[0].textContent});
+    r.style.display='none';
+  });
+  let cur=[2026,11],filter='সব',sel=null;
+  const box=document.createElement('div');box.className='mc';cal.prepend(box);
+  function render(){
+    const [y,m]=cur,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+    const list=ev.filter(e=>e.y===y&&e.m===m&&(filter==='সব'||e.g===filter));
+    let h=`<div class="mh"><button class="nav" data-s="-1" aria-label="আগের মাস">‹</button><h3>${M[m]} ${bn(y)}</h3><button class="nav" data-s="1" aria-label="পরের মাস">›</button></div>`;
+    h+='<div class="chips">'+['সব',...Object.keys(C)].map(t=>`<button class="chip${t===filter?' on':''}" data-f="${t}">${t}</button>`).join('')+'</div>';
+    h+='<div class="wk">'+W.map(w=>`<span>${w}</span>`).join('')+'</div><div class="dg">';
+    for(let i=0;i<first;i++)h+='<span class="dc e"></span>';
+    for(let d=1;d<=days;d++){const es=list.filter(e=>d>=e.a&&d<=e.b);
+      h+=`<button class="dc${es.length?' has':''}${sel===d?' sel':''}" data-d="${d}"><b>${bn(d)}</b><i>${es.map(e=>`<u style="background:${C[e.g]}"></u>`).join('')}</i></button>`;}
+    h+='</div>';
+    const shown=sel?list.filter(e=>sel>=e.a&&sel<=e.b):list;
+    h+='<div class="ml">'+(shown.length?shown.map(e=>`<div class="ev" style="border-left-color:${C[e.g]}"><span class="d">${e.l}</span><div>${e.n}<div class="t">${e.t}</div></div><span class="tag">${e.g}</span></div>`).join(''):'<p class="sub">এই মাসে বা এই দিনে কোনো তারিখ যুক্ত নেই।</p>')+'</div>';
+    box.innerHTML=h;
+  }
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.s){const n=cur[0]*12+cur[1]+ +b.dataset.s;if(n<2026*12+11||n>2027*12+11)return;cur=[Math.floor(n/12),n%12];sel=null;}
+    else if(b.dataset.f)filter=b.dataset.f;
+    else if(b.dataset.d){const d=+b.dataset.d;sel=sel===d?null:d;}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
